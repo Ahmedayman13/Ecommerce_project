@@ -1,0 +1,203 @@
+{
+  "users": [
+    {
+      "email": "ah.tantawy138@gmail.com",
+      "password": "$2a$10$30n69poguCzFmFlbMUBtfOIew7HC9cbSCXGFv5nVehnInNQhLn9l.",
+      "name": "Ahmed Tantawy",
+      "role": "admin",
+      "isActive": true,
+      "id": 1
+    },
+    {
+      "email": "ibrahimkhalil@gmail.com",
+      "password": "$2a$10$JlN23VBq8qQplzr572TccOYhKRW1H.7oD75FfBXDabtIoH64S5k1G",
+      "name": "Ibrahim Khalil",
+      "role": "user",
+      "isActive": true,
+      "id": 2
+    },
+    {
+      "email": "hanyabdulrahman@gmail.com",
+      "password": "$2a$10$rPuYBWTUJ1Y99TMybf.5Wu5upVvxWHlxCRKsUzCCCcMXIR9sk5f76",
+      "name": "Hany Abdulrahman",
+      "role": "user",
+      "isActive": true,
+      "id": 3
+    },
+    {
+      "email": "karimmahmoud@gmail.com",
+      "password": "$2a$10$dPHqLnntLtphsxLjDgUp0euYiTpyyeFI6b8zQx/Tkfd1FcRGfQerC",
+      "name": "Karim Mahmoud",
+      "role": "user",
+      "isActive": true,
+      "id": 4
+    }
+    
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Blood Glucose Monitor Kit",
+      "description": "Blood sugar meter with 50 test strips, lancing device, 50 lancets, and carrying case",
+      "category": "monitoring",
+      "image": "",
+      "sellerId": 2,
+      "price": 800,
+      "stock": 15,
+      "isApproved": true
+    },
+    {
+      "id": 2,
+      "title": "Glucose Test Strips (50 Count)",
+      "description": "Replacement test strips compatible with the Blood Glucose Monitor Kit",
+      "category": "monitoring",
+      "image": "",
+      "sellerId": 2,
+      "price": 250,
+      "stock": 60,
+      "isApproved": true
+    },
+    {
+      "id": 3,
+      "title": "Automatic Blood Pressure Monitor",
+      "description": "Upper-arm cuff monitor with irregular heartbeat detection and 90-reading memory",
+      "category": "monitoring",
+      "image": "",
+      "sellerId": 3,
+      "price": 1200,
+      "stock": 15,
+      "isApproved": true
+    },
+    {
+      "id": 4,
+      "title": "Digital Infrared Thermometer",
+      "description": "Non-contact forehead thermometer with fever alarm and memory for the last 32 readings",
+      "category": "monitoring",
+      "image": "",
+      "sellerId": 4,
+      "price": 250,
+      "stock": 40,
+      "isApproved": true
+    },
+    {
+      "id": 5,
+      "title": "Fingertip Pulse Oximeter",
+      "description": "Measures blood oxygen level (SpO2) and pulse rate with a clear OLED display",
+      "category": "monitoring",
+      "image": "",
+      "sellerId": 4,
+      "price": 450,
+      "stock": 25,
+      "isApproved": true
+    },
+    {
+      "id": 6,
+      "title": "Family First Aid Kit (100 Pieces)",
+      "description": "Compact kit with bandages, gauze, antiseptic wipes, scissors, tweezers, and an emergency blanket",
+      "category": "first-aid",
+      "image": "",
+      "sellerId": 2,
+      "price": 350,
+      "stock": 30,
+      "isApproved": true
+    },
+    {
+      "id": 7,
+      "title": "Assorted Adhesive Bandages (100 Count)",
+      "description": "Waterproof, breathable bandages in three sizes for small cuts and scrapes",
+      "category": "first-aid",
+      "image": "",
+      "sellerId": 3,
+      "price": 60,
+      "stock": 150,
+      "isApproved": true
+    },
+    {
+      "id": 8,
+      "title": "Instant Cold Packs (Set of 6)",
+      "description": "Single-use cold packs for sprains, bumps, and swelling, no freezer needed",
+      "category": "first-aid",
+      "image": "",
+      "sellerId": 4,
+      "price": 120,
+      "stock": 50,
+      "isApproved": true
+    },
+    {
+      "id": 9,
+      "title": "Weekly Pill Organizer",
+      "description": "7-day organizer with morning and evening compartments and easy-open lids",
+      "category": "home-care",
+      "image": "",
+      "sellerId": 3,
+      "price": 70,
+      "stock": 80,
+      "isApproved": true
+    },
+    {
+      "id": 10,
+      "title": "Electric Heating Pad",
+      "description": "Soft heating pad with 3 heat levels and automatic shut-off for back and muscle pain",
+      "category": "home-care",
+      "image": "",
+      "sellerId": 2,
+      "price": 500,
+      "stock": 20,
+      "isApproved": true
+    },
+    {
+      "id": 11,
+      "title": "Adjustable Knee Support Brace",
+      "description": "Breathable compression brace with side stabilizers for sports and recovery",
+      "category": "mobility-support",
+      "image": "",
+      "sellerId": 4,
+      "price": 300,
+      "stock": 22,
+      "isApproved": false
+    },
+    {
+      "id": 12,
+      "title": "Compact Nebulizer Machine",
+      "description": "Portable compressor nebulizer with adult and child masks",
+      "category": "respiratory",
+      "image": "",
+      "sellerId": 3,
+      "price": 1500,
+      "stock": 10,
+      "isApproved": false
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "productId": 1,
+      "userId": 3,
+      "quantity": 1,
+      "totalAmount": 800
+    },
+    {
+      "id": 2,
+      "productId": 3,
+      "userId": 2,
+      "quantity": 1,
+      "totalAmount": 1200
+    },
+    {
+      "id": 3,
+      "productId": 2,
+      "userId": 4,
+      "quantity": 2,
+      "totalAmount": 500
+    },
+    {
+      "id": 4,
+      "productId": 6,
+      "userId": 3,
+      "quantity": 1,
+      "totalAmount": 350
+    }
+    
+    
+  ]
+}
