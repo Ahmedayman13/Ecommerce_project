@@ -1,0 +1,26 @@
+{
+  "name": "ecommerce_project",
+  "version": "1.0.0",
+  "description": "HELLO FOR THE FIRST TIME",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "json-server-auth db.json --port 3000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ahmedayman13/Ecommerce_project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ahmedayman13/Ecommerce_project/issues"
+  },
+  "homepage": "https://github.com/Ahmedayman13/Ecommerce_project#readme",
+  "dependencies": {
+    "json-server": "^0.17.4",
+    "json-server-auth": "^2.1.0"
+  }
+}
