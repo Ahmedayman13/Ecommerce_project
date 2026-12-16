@@ -1,0 +1,26 @@
+/* Shared styles for every MediCare page.
+   Most styling comes from Tailwind classes. Only what Tailwind can't do lives here. */
+
+/* Material Symbols icons: keep each icon exactly one character wide */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Make the HTML "hidden" attribute always win over other display rules */
+[hidden] {
+  display: none !important;
+}
+
+/* An alert box hides itself while its message text is empty.
+   JS only has to set or clear the text of .alert-text. */
+.alert:has(.alert-text:empty) {
+  display: none;
+}
