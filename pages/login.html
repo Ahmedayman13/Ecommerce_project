@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — MediCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Guest header (navbar.js will replace this later) -->
+  <header class="relative bg-surface border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-4 md:px-6 min-h-[68px] md:min-h-[72px] flex items-center justify-between gap-4 md:gap-6">
+      <a href="../index.html" class="inline-flex items-center gap-2.5 md:gap-3 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="w-10 h-10 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="4" y="10" width="16" height="4" rx="1"></rect>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface">MediCare</span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-3">
+        <a href="../index.html" class="inline-flex items-center min-h-[48px] px-4 rounded font-label text-label-lg text-on-surface hover:bg-surface-subtle transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Home</a>
+        <a href="login.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-4 rounded font-label text-label-lg bg-primary-container text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Log in</a>
+        <a href="register.html" class="inline-flex items-center min-h-[48px] px-5 rounded font-label text-label-lg bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Create account</a>
+      </nav>
+
+      <!-- Mobile navigation: a native <details> menu, so it needs no JavaScript -->
+      <details class="md:hidden">
+        <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center gap-1.5 min-h-[48px] px-3 rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          <span>Menu</span>
+        </summary>
+        <nav aria-label="Mobile navigation" class="absolute left-0 right-0 top-full z-10 flex flex-col gap-2 px-4 py-3 bg-surface border-b border-border">
+          <a href="../index.html" class="inline-flex items-center min-h-[48px] px-4 rounded font-label text-label-lg text-on-surface hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Home</a>
+          <a href="login.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-4 rounded font-label text-label-lg bg-primary-container text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Log in</a>
+          <a href="register.html" class="inline-flex items-center justify-center min-h-[48px] px-4 rounded font-label text-label-lg bg-primary text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Create account</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-start md:items-center justify-center px-4 py-8 md:px-6 md:py-12">
+    <section class="w-full max-w-[480px] bg-surface border border-border rounded-md p-6 md:p-8">
+      <div class="mb-6 md:mb-8">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Welcome back</h1>
+        <p class="font-body text-body-md text-muted">Sign in to buy medical supplies, track orders, or manage your listings.</p>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-5 md:gap-6" novalidate>
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Email</span>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+        </label>
+
+        <div class="flex flex-col gap-2 md:gap-3">
+          <label class="flex flex-col gap-2 w-full">
+            <span class="font-label text-label-lg text-on-surface">Password</span>
+            <input id="password" name="password" type="password" data-password-field autocomplete="current-password" placeholder="Enter your password" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="inline-flex items-center gap-3 min-h-[48px] cursor-pointer self-start">
+            <input id="show-password" type="checkbox" data-toggle-password class="w-5 h-5 rounded-sm border-border-strong text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span class="font-body text-body-md text-on-surface">Show password</span>
+          </label>
+        </div>
+
+        <!-- Error area. It stays hidden until JS puts a message into #error. -->
+        <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+          <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="error" class="alert-text font-body text-body-md"></span>
+        </div>
+
+        <button type="submit" class="inline-flex items-center justify-center w-full min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-label text-label-lg">Log in</button>
+      </form>
+
+      <div class="mt-8 pt-6 border-t border-border text-center">
+        <p class="font-body text-body-md text-muted">
+          New to MediCare?
+          <a href="register.html" class="font-bold text-primary underline underline-offset-4 hover:text-primary-hover rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/show-password.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
