@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell a product — MediCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- navbar.js draws the header here -->
+  <div id="navbar"></div>
+
+  <main class="flex-1 max-w-[720px] w-full mx-auto px-4 md:px-6 py-8 md:py-10">
+    <section class="bg-surface border border-border rounded-md p-6 md:p-8">
+      <div class="mb-6 md:mb-8">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Sell a product</h1>
+        <p class="font-body text-body-md text-muted">List medical equipment or home care supplies. New products are reviewed by an admin before appearing in the catalog.</p>
+      </div>
+
+      <form id="add-product-form" class="flex flex-col gap-5 md:gap-6" novalidate>
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Product title</span>
+          <input id="title" name="title" type="text" placeholder="e.g. Digital Blood Pressure Monitor" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Description</span>
+          <textarea id="description" name="description" rows="4" placeholder="Describe the condition, included accessories, and key features..." class="w-full px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Category</span>
+          <select id="category" name="category" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+            <option value="">Choose a category</option>
+            <option value="monitoring">Monitoring</option>
+            <option value="first-aid">First aid</option>
+            <option value="home-care">Home care</option>
+            <option value="mobility-support">Mobility support</option>
+            <option value="respiratory">Respiratory</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <label class="flex flex-col gap-2 w-full">
+            <span class="font-label text-label-lg text-on-surface">Price (EGP)</span>
+            <input id="price" name="price" type="number" min="1" step="any" placeholder="e.g. 450" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-2 w-full">
+            <span class="font-label text-label-lg text-on-surface">Stock quantity</span>
+            <input id="stock" name="stock" type="number" min="0" step="1" placeholder="e.g. 10" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-2 w-full">
+            <span class="font-label text-label-lg text-on-surface">Product image (optional, max 1.5 MB)</span>
+            <input id="image" name="image" type="file" accept="image/*" class="w-full text-body-md text-muted file:mr-4 file:py-2.5 file:px-4 file:rounded file:border file:border-border-strong file:bg-surface-subtle file:text-on-surface file:font-label file:text-label-md hover:file:bg-border">
+          </label>
+
+          <div id="preview-box" hidden class="w-48 aspect-[4/3] rounded border border-border bg-surface-subtle overflow-hidden">
+            <img id="image-preview" src="" alt="Selected product preview" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Error area. It stays hidden until JS puts a message into #error. -->
+        <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+          <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="error" class="alert-text font-body text-body-md"></span>
+        </div>
+
+        <!-- Success area. It stays hidden until JS puts a message into #success. -->
+        <div role="status" class="alert flex items-start gap-3 p-4 rounded bg-success-container text-on-success-container border border-success">
+          <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span id="success" class="alert-text font-body text-body-md"></span>
+        </div>
+
+        <button id="submit-btn" type="submit" class="inline-flex items-center justify-center w-full min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-label text-label-lg">Submit product</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Order matters: api.js and auth.js first -->
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/add-product.js"></script>
+</body>
+</html>
