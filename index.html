@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare — Medical equipment and home care supplies</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- navbar.js draws the header here -->
+  <div id="navbar"></div>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-8">
+
+    <section class="flex flex-col gap-6">
+      <div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Medical equipment &amp; home care supplies</h1>
+        <p class="font-body text-body-lg text-muted max-w-prose">Trusted monitors, first aid kits, and everyday supports from verified sellers.</p>
+      </div>
+
+      <!-- Search and sort -->
+      <div class="bg-surface border border-border rounded-md p-4 md:p-6 grid grid-cols-1 md:grid-cols-[1fr_260px] gap-6 items-end">
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Search products</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[22px] text-muted absolute left-3.5 pointer-events-none">search</span>
+            <input id="search" type="search" placeholder="Search thermometers, blood pressure, bandages..." class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-2 w-full">
+          <span class="font-label text-label-lg text-on-surface">Sort by price</span>
+          <select id="sort" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+            <option value="featured">Featured</option>
+            <option value="asc">Price: Low to high</option>
+            <option value="desc">Price: High to low</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Category chips. aria-pressed="true" marks the chosen one, and the CSS reacts to it. -->
+      <div role="group" aria-label="Filter by category" class="flex flex-wrap items-center gap-3">
+        <button type="button" data-category="" aria-pressed="true" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">All</button>
+        <button type="button" data-category="monitoring" aria-pressed="false" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Monitoring</button>
+        <button type="button" data-category="first-aid" aria-pressed="false" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">First aid</button>
+        <button type="button" data-category="home-care" aria-pressed="false" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Home care</button>
+        <button type="button" data-category="mobility-support" aria-pressed="false" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Mobility support</button>
+        <button type="button" data-category="respiratory" aria-pressed="false" class="cat-chip inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary aria-pressed:hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Respiratory</button>
+      </div>
+    </section>
+
+    <section aria-label="Product catalog">
+      <p id="loading" role="status" class="font-body text-body-lg text-muted">Loading products…</p>
+
+      <!-- Error area. It stays hidden until JS puts a message into #error. -->
+      <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+        <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span id="error" class="alert-text font-body text-body-md"></span>
+      </div>
+
+      <div id="product-grid" hidden class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+
+      <div id="empty-state" hidden class="bg-surface border border-border rounded-md p-8 md:p-12 text-center flex flex-col items-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-surface-subtle text-muted inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">search_off</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-on-surface">No products found</h2>
+        <p class="font-body text-body-md text-muted max-w-md">Try clearing your search or choosing a different category to see available medical supplies.</p>
+        <button id="reset-filters" type="button" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Show all products</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- One product card. product-card.js copies this for every product. -->
+  <template id="product-card-template">
+    <article class="bg-surface border border-border rounded-md overflow-hidden flex flex-col h-full">
+      <div class="aspect-[4/3] w-full bg-surface-subtle border-b border-border overflow-hidden flex items-center justify-center">
+        <img data-field="image" hidden alt="" class="w-full h-full object-cover">
+        <span data-field="placeholder" class="material-symbols-outlined text-[56px] text-muted" aria-hidden="true">inventory_2</span>
+      </div>
+      <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+        <div class="flex flex-col gap-2.5">
+          <span data-field="badge-in" class="inline-flex items-center self-start gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md">In stock</span>
+          </span>
+          <span data-field="badge-out" hidden class="inline-flex items-center self-start gap-1.5 px-3 py-1 rounded-full bg-danger-container text-on-danger-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+            <span class="font-label text-label-md">Out of stock</span>
+          </span>
+          <h2 data-field="title" class="font-headline text-title-md text-on-surface"></h2>
+          <p data-field="price" class="font-headline text-headline-sm text-primary tabular-nums"></p>
+        </div>
+        <a data-field="link" href="#" class="inline-flex items-center justify-center w-full min-h-[48px] px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View</a>
+      </div>
+    </article>
+  </template>
+
+  <!-- Order matters: api.js and auth.js first, because the others use them -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/product-card.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
