@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My products — MediCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- navbar.js draws the header here -->
+  <div id="navbar"></div>
+
+  <main class="flex-1 max-w-[1100px] w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-2">My products</h1>
+        <p class="font-body text-body-md text-muted">Manage your listings, update stock, and view customer orders.</p>
+      </div>
+      <a href="/pages/add-product.html" class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0">Sell a product</a>
+    </div>
+
+    <p id="loading" role="status" class="font-body text-body-lg text-muted">Loading your products…</p>
+
+    <!-- Error area. It stays hidden until JS puts a message into #error. -->
+    <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+      <span id="error" class="alert-text font-body text-body-md"></span>
+    </div>
+
+    <!-- Success area. It stays hidden until JS puts a message into #success. -->
+    <div role="status" class="alert flex items-start gap-3 p-4 rounded bg-success-container text-on-success-container border border-success">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+      <span id="success" class="alert-text font-body text-body-md"></span>
+    </div>
+
+    <div id="products-list" hidden class="flex flex-col gap-4"></div>
+
+    <div id="empty-state" hidden class="bg-surface border border-border rounded-md p-8 md:p-12 text-center flex flex-col items-center gap-4">
+      <span class="w-14 h-14 rounded-full bg-surface-subtle text-muted inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[30px]" aria-hidden="true">inventory_2</span>
+      </span>
+      <h2 class="font-headline text-headline-md text-on-surface">No products listed yet</h2>
+      <p class="font-body text-body-md text-muted max-w-md">Add your first medical supply or home care item to start selling.</p>
+      <a href="/pages/add-product.html" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Sell a product</a>
+    </div>
+  </main>
+
+  <!-- One seller product row/card -->
+  <template id="my-product-template">
+    <article class="bg-surface border border-border rounded-md p-4 md:p-6 flex flex-col lg:flex-row lg:items-center gap-5">
+      <div class="w-28 h-24 rounded bg-surface-subtle border border-border overflow-hidden flex items-center justify-center shrink-0">
+        <img data-field="image" hidden src="" alt="" class="w-full h-full object-cover">
+        <span data-field="placeholder" class="material-symbols-outlined text-[36px] text-muted" aria-hidden="true">inventory_2</span>
+      </div>
+
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-field="badge-approved" hidden class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Approved</span>
+          <span data-field="badge-pending" hidden class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending approval</span>
+          <span data-field="category" class="font-label text-label-md text-muted"></span>
+        </div>
+        <h2 data-field="title" class="font-headline text-title-md text-on-surface"></h2>
+        <p data-field="price" class="font-headline text-headline-sm text-primary tabular-nums"></p>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="flex flex-col gap-1 w-28">
+          <span class="font-label text-label-md text-on-surface">Stock</span>
+          <input data-field="stock-input" type="number" min="0" step="1" class="w-full min-h-[44px] px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+        </label>
+
+        <button data-field="save-stock-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">Save stock</button>
+        <button data-field="edit-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Edit</button>
+        <button data-field="orders-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-primary text-primary hover:bg-primary-container font-label text-label-md">View orders</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Edit product dialog -->
+  <dialog id="edit-modal" class="rounded-md border border-border bg-surface text-on-surface p-0 w-full max-w-[540px] backdrop:bg-black/50">
+    <form id="edit-form" class="p-6 flex flex-col gap-4" novalidate>
+      <h2 class="font-headline text-headline-md text-on-surface">Edit product</h2>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Title</span>
+        <input id="edit-title" type="text" class="w-full min-h-[44px] px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Description</span>
+        <textarea id="edit-description" rows="3" class="w-full px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md"></textarea>
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Category</span>
+        <select id="edit-category" class="w-full min-h-[44px] px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md">
+          <option value="monitoring">Monitoring</option>
+          <option value="first-aid">First aid</option>
+          <option value="home-care">Home care</option>
+          <option value="mobility-support">Mobility support</option>
+          <option value="respiratory">Respiratory</option>
+        </select>
+      </label>
+
+      <div class="grid grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Price (EGP)</span>
+          <input id="edit-price" type="number" min="1" step="any" class="w-full min-h-[44px] px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Stock</span>
+          <input id="edit-stock" type="number" min="0" step="1" class="w-full min-h-[44px] px-3 py-2 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Replace image (optional, max 1.5 MB)</span>
+        <input id="edit-image" type="file" accept="image/*" class="w-full text-body-md text-muted file:mr-4 file:py-2 file:px-3 file:rounded file:border file:border-border-strong file:bg-surface-subtle file:text-on-surface file:font-label file:text-label-md">
+      </label>
+
+      <div role="alert" class="alert flex items-start gap-3 p-3 rounded bg-danger-container text-on-danger-container border border-danger">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span id="edit-error" class="alert-text font-body text-body-md"></span>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="cancel-edit" type="button" class="min-h-[44px] px-5 py-2 rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">Cancel</button>
+        <button id="save-edit" type="submit" class="min-h-[44px] px-5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Product orders dialog -->
+  <dialog id="orders-modal" class="rounded-md border border-border bg-surface text-on-surface p-0 w-full max-w-[600px] backdrop:bg-black/50">
+    <div class="p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <h2 id="orders-modal-title" class="font-headline text-headline-md text-on-surface">Product orders</h2>
+        <button id="close-orders" type="button" class="min-h-[40px] px-4 py-2 rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">Close</button>
+      </div>
+
+      <p id="orders-loading" class="font-body text-body-md text-muted">Loading orders…</p>
+      <p id="orders-empty" hidden class="font-body text-body-md text-muted">No orders have been placed for this product yet.</p>
+
+      <div id="orders-table-wrap" hidden class="overflow-x-auto border border-border rounded">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-border font-label text-label-md text-on-surface">
+            <tr>
+              <th class="px-4 py-3">Order</th>
+              <th class="px-4 py-3">Buyer</th>
+              <th class="px-4 py-3">Qty</th>
+              <th class="px-4 py-3">Total</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body" class="divide-y divide-border font-body text-body-md"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/my-products.js"></script>
+</body>
+</html>
