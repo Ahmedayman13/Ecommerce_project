@@ -13,7 +13,7 @@
       "password": "$2a$10$JlN23VBq8qQplzr572TccOYhKRW1H.7oD75FfBXDabtIoH64S5k1G",
       "name": "Ibrahim Khalil",
       "role": "user",
-      "isActive": true,
+      "isActive": false,
       "id": 2
     },
     {
@@ -21,7 +21,7 @@
       "password": "$2a$10$rPuYBWTUJ1Y99TMybf.5Wu5upVvxWHlxCRKsUzCCCcMXIR9sk5f76",
       "name": "Hany Abdulrahman",
       "role": "user",
-      "isActive": true,
+      "isActive": false,
       "id": 3
     },
     {
@@ -29,10 +29,17 @@
       "password": "$2a$10$dPHqLnntLtphsxLjDgUp0euYiTpyyeFI6b8zQx/Tkfd1FcRGfQerC",
       "name": "Karim Mahmoud",
       "role": "user",
-      "isActive": true,
+      "isActive": false,
       "id": 4
+    },
+    {
+      "email": "ahmed.seven72@gmail.com",
+      "password": "$2a$10$lmuW6qt707y6KngwcY4EPuAzrsPYd1FNcgNfAuCB2MGHwVCclyqcG",
+      "name": "ahmed",
+      "role": "user",
+      "isActive": false,
+      "id": 5
     }
-    
   ],
   "products": [
     {
@@ -166,6 +173,17 @@
       "price": 1500,
       "stock": 10,
       "isApproved": false
+    },
+    {
+      "title": "zazazaza",
+      "description": "ansfabfjkabfkljafa",
+      "category": "first-aid",
+      "price": 450,
+      "stock": 25,
+      "image": "",
+      "sellerId": 5,
+      "isApproved": false,
+      "id": 13
     }
   ],
   "orders": [
@@ -197,7 +215,5 @@
       "quantity": 1,
       "totalAmount": 350
     }
-    
-    
   ]
 }
