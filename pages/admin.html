@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MediCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- navbar.js draws the header here -->
+  <div id="navbar"></div>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-6">
+    <div>
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Admin Dashboard</h1>
+      <p class="font-body text-body-md text-muted">Manage users, approve or remove products, and review all orders.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div role="tablist" aria-label="Dashboard sections" class="flex flex-wrap gap-3 border-b border-border pb-4">
+      <button type="button" data-tab="users" aria-pressed="true" class="tab-btn inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary">Users</button>
+      <button type="button" data-tab="products" aria-pressed="false" class="tab-btn inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary">Products</button>
+      <button type="button" data-tab="orders" aria-pressed="false" class="tab-btn inline-flex items-center min-h-[48px] px-5 py-2.5 rounded-full font-label text-label-lg border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:border-primary">Orders</button>
+    </div>
+
+    <p id="loading" role="status" class="font-body text-body-lg text-muted">Loading dashboard…</p>
+
+    <!-- Error area -->
+    <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+      <span id="error" class="alert-text font-body text-body-md"></span>
+    </div>
+
+    <!-- Success area -->
+    <div role="status" class="alert flex items-start gap-3 p-4 rounded bg-success-container text-on-success-container border border-success">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+      <span id="success" class="alert-text font-body text-body-md"></span>
+    </div>
+
+    <!-- Users panel -->
+    <section id="panel-users" class="bg-surface border border-border rounded-md overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-subtle border-b border-border font-label text-label-md text-on-surface">
+          <tr>
+            <th class="px-4 py-3">ID</th>
+            <th class="px-4 py-3">Name</th>
+            <th class="px-4 py-3">Email</th>
+            <th class="px-4 py-3">Role</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Action</th>
+          </tr>
+        </thead>
+        <tbody id="users-body" class="divide-y divide-border font-body text-body-md"></tbody>
+      </table>
+    </section>
+
+    <!-- Products panel -->
+    <section id="panel-products" hidden class="bg-surface border border-border rounded-md overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-subtle border-b border-border font-label text-label-md text-on-surface">
+          <tr>
+            <th class="px-4 py-3">ID</th>
+            <th class="px-4 py-3">Title</th>
+            <th class="px-4 py-3">Category</th>
+            <th class="px-4 py-3">Price</th>
+            <th class="px-4 py-3">Stock</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="products-body" class="divide-y divide-border font-body text-body-md"></tbody>
+      </table>
+    </section>
+
+    <!-- Orders panel -->
+    <section id="panel-orders" hidden class="bg-surface border border-border rounded-md overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-subtle border-b border-border font-label text-label-md text-on-surface">
+          <tr>
+            <th class="px-4 py-3">Order ID</th>
+            <th class="px-4 py-3">Product</th>
+            <th class="px-4 py-3">Buyer</th>
+            <th class="px-4 py-3">Quantity</th>
+            <th class="px-4 py-3">Total</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body" class="divide-y divide-border font-body text-body-md"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
