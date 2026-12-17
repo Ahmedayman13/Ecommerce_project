@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product details — MediCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B5FA5'/%3E%3Crect x='10' y='4' width='4' height='16' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='16' height='4' rx='1' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN), then our design tokens. The order matters. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- navbar.js draws the header here -->
+  <div id="navbar"></div>
+
+  <main class="flex-1 max-w-[1000px] w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-6">
+    <div>
+      <a href="/index.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-hover underline underline-offset-4 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span>Back to products</span>
+      </a>
+    </div>
+
+    <p id="loading" role="status" class="font-body text-body-lg text-muted">Loading product…</p>
+
+    <!-- Error area. It stays hidden until JS puts a message into #error. -->
+    <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+      <span id="error" class="alert-text font-body text-body-md"></span>
+    </div>
+
+    <!-- Not found state -->
+    <section id="not-found" hidden class="bg-surface border border-border rounded-md p-8 md:p-12 text-center flex flex-col items-center gap-4">
+      <span class="w-14 h-14 rounded-full bg-surface-subtle text-muted inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[30px]" aria-hidden="true">inventory_2</span>
+      </span>
+      <h1 class="font-headline text-headline-md text-on-surface">Product not found</h1>
+      <p class="font-body text-body-md text-muted max-w-md">This product may have been removed or is not available.</p>
+      <a href="/index.html" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Browse products</a>
+    </section>
+
+    <!-- Product details card -->
+    <section id="product-section" hidden class="bg-surface border border-border rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-[4/3] md:aspect-auto md:min-h-[380px] bg-surface-subtle border-b md:border-b-0 md:border-r border-border flex items-center justify-center overflow-hidden">
+        <img id="product-image" hidden src="" alt="" class="w-full h-full object-cover">
+        <span id="product-placeholder" class="material-symbols-outlined text-[72px] text-muted" aria-hidden="true">inventory_2</span>
+      </div>
+
+      <div class="p-6 md:p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="product-category" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md"></span>
+            <span id="badge-in" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span id="stock-text">In stock</span>
+            </span>
+            <span id="badge-out" hidden class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+              <span>Out of stock</span>
+            </span>
+          </div>
+
+          <h1 id="product-title" class="font-headline text-headline-lg text-on-surface"></h1>
+          <p id="product-price" class="font-headline text-headline-md text-primary tabular-nums"></p>
+          <p id="product-description" class="font-body text-body-md text-muted"></p>
+        </div>
+
+        <div class="pt-5 border-t border-border flex flex-col gap-4">
+          <div class="flex items-end gap-4">
+            <label class="flex flex-col gap-2 w-32">
+              <span class="font-label text-label-lg text-on-surface">Quantity</span>
+              <input id="quantity" type="number" min="1" value="1" class="w-full min-h-[48px] px-4 py-3 rounded border border-border-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none disabled:bg-surface-subtle disabled:text-muted">
+            </label>
+
+            <button id="buy-btn" type="button" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed">Buy now</button>
+          </div>
+
+          <p id="buy-note" hidden class="font-body text-body-md text-muted"></p>
+
+          <!-- Purchase error / success messages -->
+          <div role="alert" class="alert flex items-start gap-3 p-4 rounded bg-danger-container text-on-danger-container border border-danger">
+            <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <span id="buy-error" class="alert-text font-body text-body-md"></span>
+          </div>
+
+          <div id="buy-success-box" hidden role="status" class="flex items-start gap-3 p-4 rounded bg-success-container text-on-success-container border border-success">
+            <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="font-body text-body-md">
+              <p id="buy-success-text" class="font-bold"></p>
+              <a href="/pages/orders.html" class="underline underline-offset-4 font-bold">View my orders</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mock payment confirmation dialog -->
+  <dialog id="payment-modal" class="rounded-md border border-border bg-surface text-on-surface p-0 w-full max-w-[440px] backdrop:bg-black/50">
+    <div class="p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4">
+        <h2 class="font-headline text-headline-md text-on-surface">Confirm purchase</h2>
+      </div>
+
+      <div class="bg-surface-subtle border border-border rounded p-4 flex flex-col gap-2 font-body text-body-md">
+        <p><span class="text-muted">Product:</span> <strong id="modal-product" class="text-on-surface"></strong></p>
+        <p><span class="text-muted">Quantity:</span> <strong id="modal-quantity" class="text-on-surface"></strong></p>
+        <p class="pt-2 border-t border-border"><span class="text-muted">Total:</span> <strong id="modal-total" class="text-primary font-headline text-headline-sm"></strong></p>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancel-payment" type="button" class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button id="confirm-payment" type="button" class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg disabled:opacity-50">Confirm &amp; pay</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/product-details.js"></script>
+</body>
+</html>
