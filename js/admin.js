@@ -15,7 +15,39 @@ const usersBody = document.querySelector('#users-body');
 const productsBody = document.querySelector('#products-body');
 const ordersBody = document.querySelector('#orders-body');
 
+const confirmModal = document.querySelector('#confirm-modal');
+const confirmTitle = document.querySelector('#confirm-title');
+const confirmMessage = document.querySelector('#confirm-message');
+const confirmCancelBtn = document.querySelector('#confirm-cancel');
+const confirmOkBtn = document.querySelector('#confirm-ok');
+
 let currentAdmin = null;
+
+// Opens the styled <dialog> popup and resolves true/false when the admin chooses
+const askConfirm = function ({ title, message, confirmText, confirmClass }) {
+  confirmTitle.textContent = title;
+  confirmMessage.textContent = message;
+  confirmOkBtn.textContent = confirmText;
+  confirmOkBtn.className = `inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded font-label text-label-md hover:opacity-90 ${confirmClass}`;
+
+  return new Promise((resolve) => {
+    const cleanup = function (result) {
+      confirmOkBtn.removeEventListener('click', onOk);
+      confirmCancelBtn.removeEventListener('click', onCancel);
+      confirmModal.removeEventListener('cancel', onCancel);
+      confirmModal.close();
+      resolve(result);
+    };
+
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+
+    confirmOkBtn.addEventListener('click', onOk);
+    confirmCancelBtn.addEventListener('click', onCancel);
+    confirmModal.addEventListener('cancel', onCancel);
+    confirmModal.showModal();
+  });
+};
 
 // Switch between Users, Products, and Orders tabs
 tabButtons.forEach((btn) => {
@@ -107,11 +139,16 @@ const handleSetUserActive = async function (user, active) {
   errorBox.textContent = '';
   successBox.textContent = '';
 
-  const message = active
-    ? `Unban ${user.name}? They will be able to log in again.`
-    : `Ban ${user.name}? They will no longer be able to log in.`;
+  const confirmed = await askConfirm({
+    title: active ? 'Unban user' : 'Ban user',
+    message: active
+      ? `Are you sure you want to unban ${user.name}? They will be able to log in again.`
+      : `Are you sure you want to ban ${user.name}? They will no longer be able to log in.`,
+    confirmText: active ? 'Unban' : 'Ban',
+    confirmClass: active ? 'bg-success text-on-success' : 'bg-danger text-on-danger',
+  });
 
-  if (!confirm(message)) return;
+  if (!confirmed) return;
 
   try {
     await patch(`/users/${user.id}`, { isActive: active });
@@ -204,7 +241,14 @@ const handleDeleteProduct = async function (product) {
   errorBox.textContent = '';
   successBox.textContent = '';
 
-  if (!confirm(`Delete "${product.title}" permanently?`)) return;
+  const confirmed = await askConfirm({
+    title: 'Delete product',
+    message: `Are you sure you want to permanently delete "${product.title}"?`,
+    confirmText: 'Delete',
+    confirmClass: 'bg-danger text-on-danger',
+  });
+
+  if (!confirmed) return;
 
   try {
     await del(`/products/${product.id}`);
