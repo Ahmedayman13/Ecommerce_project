@@ -81,19 +81,21 @@ const renderUsers = function (users) {
       youText.className = 'text-muted font-label text-label-md';
       youText.textContent = 'You';
       actionTd.appendChild(youText);
-    } else if (user.isActive) {
-      const banBtn = document.createElement('button');
-      banBtn.type = 'button';
-      banBtn.className =
-        'min-h-[38px] px-3 py-1.5 rounded bg-danger text-on-danger hover:opacity-90 font-label text-label-md';
-      banBtn.textContent = 'Ban';
-      banBtn.addEventListener('click', () => handleBanUser(user));
-      actionTd.appendChild(banBtn);
     } else {
-      const bannedText = document.createElement('span');
-      bannedText.className = 'text-muted font-label text-label-md';
-      bannedText.textContent = 'Banned';
-      actionTd.appendChild(bannedText);
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      if (user.isActive) {
+        actionBtn.className =
+          'min-h-[38px] px-3 py-1.5 rounded bg-danger text-on-danger hover:opacity-90 font-label text-label-md';
+        actionBtn.textContent = 'Ban';
+        actionBtn.addEventListener('click', () => handleSetUserActive(user, false));
+      } else {
+        actionBtn.className =
+          'min-h-[38px] px-3 py-1.5 rounded bg-success text-on-success hover:opacity-90 font-label text-label-md';
+        actionBtn.textContent = 'Unban';
+        actionBtn.addEventListener('click', () => handleSetUserActive(user, true));
+      }
+      actionTd.appendChild(actionBtn);
     }
 
     tr.appendChild(actionTd);
@@ -101,18 +103,24 @@ const renderUsers = function (users) {
   });
 };
 
-const handleBanUser = async function (user) {
+const handleSetUserActive = async function (user, active) {
   errorBox.textContent = '';
   successBox.textContent = '';
 
-  if (!confirm(`Ban ${user.name}? They will no longer be able to log in.`)) return;
+  const message = active
+    ? `Unban ${user.name}? They will be able to log in again.`
+    : `Ban ${user.name}? They will no longer be able to log in.`;
+
+  if (!confirm(message)) return;
 
   try {
-    await patch(`/users/${user.id}`, { isActive: false });
-    successBox.textContent = `${user.name} has been banned.`;
+    await patch(`/users/${user.id}`, { isActive: active });
+    successBox.textContent = active
+      ? `${user.name} has been unbanned.`
+      : `${user.name} has been banned.`;
     await loadUsers();
   } catch (error) {
-    errorBox.textContent = 'Could not ban user: ' + error.message;
+    errorBox.textContent = 'Could not update user: ' + error.message;
   }
 };
 
