@@ -66,10 +66,10 @@ const renderNavbar = function () {
     <header class="relative bg-surface border-b border-border">
       <div class="max-w-[1200px] mx-auto px-4 md:px-6 min-h-[68px] md:min-h-[72px] flex items-center justify-between gap-4 md:gap-6">
         <a href="${role === 'admin' ? '/pages/admin.html' : '/index.html'}" class="inline-flex items-center gap-2.5 md:gap-3 rounded ${focus}">
-          <span class="w-10 h-10 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="4" width="4" height="16" rx="1"></rect>
-              <rect x="4" y="10" width="16" height="4" rx="1"></rect>
+          <span class="w-10 h-10 inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3.5L6.5 8.2V16.8C6.5 24.1 11.4 30.6 18 32.5C24.6 30.6 29.5 24.1 29.5 16.8V8.2L18 3.5Z" class="fill-primary"></path>
+              <path d="M10.5 18.2H14.2L16.3 13.5L19.4 22.8L21.7 16.5L23.2 18.2H25.5" class="stroke-surface" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </span>
           <span class="font-headline text-headline-sm text-on-surface">MediCare</span>
